@@ -1,6 +1,6 @@
 # Forza Horizon 6 Autoskip
 
-[![Release](https://img.shields.io/github/v/release/flikzzio/forza-horizon-6-autoskip)](https://github.com/flikzzio/forza-horizon-6-autoskip/releases/latest)
+[![Release](https://img.shields.io/github/v/release/flikzzio/forza-horizon-6-autoskip?label=release)](https://github.com/flikzzio/forza-horizon-6-autoskip/releases/latest)
 [![Tests](https://github.com/flikzzio/forza-horizon-6-autoskip/actions/workflows/tests.yml/badge.svg)](https://github.com/flikzzio/forza-horizon-6-autoskip/actions/workflows/tests.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
