@@ -1,0 +1,36 @@
+name: It doesn't work on my PC
+description: The script presses nothing, or presses at the wrong time
+body:
+  - type: input
+    id: screen
+    attributes:
+      label: Screen resolution
+      placeholder: 3440 x 1440
+    validations:
+      required: true
+  - type: dropdown
+    id: mode
+    attributes:
+      label: Display mode in the game
+      options: [Fullscreen, Windowed]
+    validations:
+      required: true
+  - type: dropdown
+    id: version
+    attributes:
+      label: Game version
+      options: [Steam, Xbox app]
+    validations:
+      required: true
+  - type: textarea
+    id: log
+    attributes:
+      label: Contents of last-launch.log
+      description: It is in %LOCALAPPDATA%\ForzaAutoskip. It can contain folder names, so remove anything private.
+      render: text
+    validations:
+      required: true
+  - type: textarea
+    id: shot
+    attributes:
+      label: Screenshot of the menu it missed

@@ -1,40 +1,76 @@
 # Forza Horizon 6 Autoskip
 
-A small PowerShell script that gets you from Steam's Play button into Forza Horizon 6 without touching the keyboard. It waits for the **Start Game** and **Continue** screens and presses Enter on each one.
+[![Release](https://img.shields.io/github/v/release/flikzzio/forza-horizon-6-autoskip)](https://github.com/flikzzio/forza-horizon-6-autoskip/releases/latest)
+[![Tests](https://github.com/flikzzio/forza-horizon-6-autoskip/actions/workflows/tests.yml/badge.svg)](https://github.com/flikzzio/forza-horizon-6-autoskip/actions/workflows/tests.yml)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
-## Setup
+Press **Play** in Steam and go straight to your car. This small script skips the studio logo video and presses Enter on the **Start Game** and **Continue** screens for you.
 
-1. Download [`ForzaAutoStart.ps1`](ForzaAutoStart.ps1) and put it in a folder you will keep, for example `C:\ForzaAutoStart`.
-2. In Steam, right-click **Forza Horizon 6 > Properties > General**.
-3. Paste this into **Launch Options**, with your own path:
+## Install
+
+1. Download the zip from the [latest release](https://github.com/flikzzio/forza-horizon-6-autoskip/releases/latest) and extract it.
+2. Double-click **Install.cmd**. Choose whether to skip the logo video too. It then copies a line of text for Steam.
+3. In Steam, right-click **Forza Horizon 6 > Properties > General**, click the **Launch Options** box and press **Ctrl+V**.
+
+That's it. Press **Play** as usual. No admin rights are needed.
+
+> [!NOTE]
+> Windows may warn you about a file from the internet. The scripts are plain text, so you can open them in Notepad and read them first.
+
+<details>
+<summary>Install by hand</summary>
+
+Save [`ForzaAutoStart.ps1`](ForzaAutoStart.ps1) in a folder you will keep, then put this in Launch Options with your own path:
 
 ```
-powershell -NoProfile -ExecutionPolicy Bypass -WindowStyle Hidden -File "C:\ForzaAutoStart\ForzaAutoStart.ps1" %command%
+powershell -NoProfile -ExecutionPolicy Bypass -WindowStyle Hidden -File "C:\ForzaAutoskip\ForzaAutoStart.ps1" -SkipIntro %command%
 ```
 
-4. Press **Play** as usual.
+Leave out `-SkipIntro` to keep the logo video.
 
-You can also run the script on its own. It then asks Steam to start the game.
+</details>
+
+## Will it work on my PC?
+
+| | |
+|---|---|
+| **Windows** | 10 or 11, nothing extra to install |
+| **Game** | Steam version. For the Xbox app version, see below |
+| **Screen** | Made for 16:9, 16:10, 4:3 and ultrawide, fullscreen or windowed, at least 1000 pixels wide |
+| **Language** | Any. It looks at colours and shapes, not text |
+
+Tested with the real game on one PC, fullscreen in 4K. Windowed mode and other screen shapes have only been tested with stand-in menus. If yours doesn't work, please [open an issue](https://github.com/flikzzio/forza-horizon-6-autoskip/issues/new/choose).
+
+**Xbox app version (untested):** run `ForzaAutoStart.ps1` first, then start the game within 4 minutes.
+
+## The logo video
+
+The script renames `T10_MS_Combined.bk2` to `T10_MS_Combined.bk2.off` in the game's two video folders, `media\UI\Videos` and `media\UI\Videos\hires`. Nothing is deleted. If a game update brings the video back, the script turns it off again at the next launch.
+
+To get the video back, remove `-SkipIntro` from the Launch Options and start the game once, or run **Uninstall.cmd**.
+
+This changes files in the game folder. I don't know of any official statement on whether that's allowed, so choose **N** during setup if you'd rather not. The warning text and loading screens still appear. With the Xbox app version the video isn't skipped.
+
+## If it doesn't press anything
+
+1. Open `%LOCALAPPDATA%\ForzaAutoskip\last-launch.log`. It says what the script saw.
+2. Make sure the game is the active window. The script never presses keys in other windows.
+3. Still stuck? Add `-PressAnywayAfter 45` just before `%command%`. If no menu is recognised within 45 seconds of the game window opening, the script presses Enter anyway, 4 times at most. Raise the number if your PC loads slowly.
 
 ## How it works
 
-- It starts the game first, so a problem in the script can't stop the game from launching.
-- It takes a small capture of the lower left of the game window twice a second and recognises the two menus by their colours. Nothing is saved or sent anywhere.
-- It only presses Enter while the game is the active window, and brings the game to the front once.
-- It stops when the game starts loading, after 12 presses, or after 240 seconds (change this with `-MaxSeconds`).
-- It stays open in the background until you close the game, so Steam keeps showing it as running.
-- It doesn't change game files or read the game's memory.
+- The game starts before the script looks for menus, so a problem there can't stop it from launching.
+- Twice a second, the script looks at the lower left of the game window for the two menus. The picture stays in memory: nothing is saved or sent.
+- It stops once the game is loading, or after 4 minutes.
+- Apart from the optional video rename, it doesn't change game files. It doesn't read the game's memory.
+- It stays open in the background until you quit, so Steam keeps showing the game as running.
 
-## Requirements and limits
+## Uninstall
 
-- Windows with Windows PowerShell 5.1 (included in Windows 10 and 11) and the Steam version of the game.
-- Tested on one PC with a 4K 16:9 screen. Other sizes may work, but ultrawide screens, HDR or colour filters may stop it recognising the menus.
-- A game update that changes the menus can break it.
+Clear the **Launch Options** in Steam first, then run **Uninstall.cmd**. It also puts the logo video back. If the options stay, Steam can't start the game.
 
-If it doesn't press anything, look at `last-launch.log` next to the script. To remove it, clear the Launch Options and delete the folder.
+## Notes
 
-This is an unofficial fan tool, not connected to Microsoft, Xbox, Playground Games or Valve. Use it at your own risk.
+A game update that redesigns the menus can break this. It is an unofficial fan tool, not connected to Microsoft, Xbox, Playground Games or Valve. Use it at your own risk.
 
-## License
-
-[MIT](LICENSE)
+[MIT License](LICENSE)
