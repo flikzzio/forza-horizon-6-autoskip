@@ -6,6 +6,8 @@
 
 Skip the Forza Horizon 6 (FH6) intro and start menus. Press **Play** in Steam and go straight to your car: this small script skips the studio logo video and presses Enter on the **Start Game** and **Continue** screens for you.
 
+[![Watch the 20-second video: from Play to the garage](.github/preview.jpg)](https://www.youtube.com/watch?v=fFeSY3_GAkw)
+
 ## Install
 
 1. Download the zip from the [latest release](https://github.com/flikzzio/forza-horizon-6-autoskip/releases/latest) and extract it.
