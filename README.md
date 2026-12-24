@@ -4,7 +4,7 @@
 [![Tests](https://github.com/flikzzio/forza-horizon-6-autoskip/actions/workflows/tests.yml/badge.svg)](https://github.com/flikzzio/forza-horizon-6-autoskip/actions/workflows/tests.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
-Press **Play** in Steam and go straight to your car. This small script skips the studio logo video and presses Enter on the **Start Game** and **Continue** screens for you.
+Skip the Forza Horizon 6 (FH6) intro and start menus. Press **Play** in Steam and go straight to your car: this small script skips the studio logo video and presses Enter on the **Start Game** and **Continue** screens for you.
 
 ## Install
 
