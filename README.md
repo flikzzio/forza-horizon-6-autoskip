@@ -10,11 +10,18 @@ Skip the Forza Horizon 6 (FH6) intro and start menus. Press **Play** in Steam an
 
 ## Install
 
-1. Download the zip from the [latest release](https://github.com/flikzzio/forza-horizon-6-autoskip/releases/latest) and extract it.
-2. Double-click **Install.cmd**. Choose whether to skip the logo video too. It then copies a line of text for Steam.
-3. In Steam, right-click **Forza Horizon 6 > Properties > General**, click the **Launch Options** box and press **Ctrl+V**.
+1. Close the game.
+2. Open **PowerShell** from the Start menu and paste:
 
-That's it. Press **Play** as usual. No admin rights are needed.
+```powershell
+irm https://raw.githubusercontent.com/flikzzio/forza-horizon-6-autoskip/main/install.ps1 | iex
+```
+
+It asks if you want to skip the logo video too, then sets the game's Launch Options for you. Steam closes and opens again once. After that, press **Play** as usual. No admin rights are needed.
+
+**Prefer clicking?** Download the zip from the [latest release](https://github.com/flikzzio/forza-horizon-6-autoskip/releases/latest), extract it and double-click **Install.cmd**. It does the same thing.
+
+To update, install again.
 
 > [!NOTE]
 > Windows may warn you about a file from the internet. The scripts are plain text, so you can open them in Notepad and read them first.
@@ -28,7 +35,7 @@ Save [`ForzaAutoStart.ps1`](ForzaAutoStart.ps1) in a folder you will keep, then 
 powershell -NoProfile -ExecutionPolicy Bypass -WindowStyle Hidden -File "C:\ForzaAutoskip\ForzaAutoStart.ps1" -SkipIntro %command%
 ```
 
-Leave out `-SkipIntro` to keep the logo video.
+Leave out `-SkipIntro` to keep the logo video. The installer writes this same line. It keeps any other Launch Options you have, and saves a backup of Steam's settings file next to it as `localconfig.vdf.autoskip.bak`.
 
 </details>
 
@@ -49,9 +56,13 @@ Tested with the real game on one PC, fullscreen in 4K. Windowed mode and other s
 
 The script renames `T10_MS_Combined.bk2` to `T10_MS_Combined.bk2.off` in the game's two video folders, `media\UI\Videos` and `media\UI\Videos\hires`. Nothing is deleted. If a game update brings the video back, the script turns it off again at the next launch.
 
-To get the video back, remove `-SkipIntro` from the Launch Options and start the game once, or run **Uninstall.cmd**.
+To get the video back, remove `-SkipIntro` from the Launch Options and start the game once, or [uninstall](#uninstall).
 
 This changes files in the game folder. I don't know of any official statement on whether that's allowed, so choose **N** during setup if you'd rather not. The warning text and loading screens still appear. With the Xbox app version the video isn't skipped.
+
+## If the installer can't set the Launch Options
+
+It shows the line and copies it for you. In Steam, right-click **Forza Horizon 6 > Properties > General**, click the **Launch Options** box and press **Ctrl+V**. This can happen if you haven't started the game on this PC yet.
 
 ## If it doesn't press anything
 
@@ -69,7 +80,13 @@ This changes files in the game folder. I don't know of any official statement on
 
 ## Uninstall
 
-Clear the **Launch Options** in Steam first, then run **Uninstall.cmd**. It also puts the logo video back. If the options stay, Steam can't start the game.
+Paste this into PowerShell, or run **Uninstall.cmd** from the zip:
+
+```powershell
+& ([scriptblock]::Create((irm https://raw.githubusercontent.com/flikzzio/forza-horizon-6-autoskip/main/install.ps1))) -Uninstall
+```
+
+It clears the Launch Options, puts the logo video back and removes the script. If you delete the script by hand instead, clear the **Launch Options** too, or Steam can't start the game.
 
 ## Notes
 

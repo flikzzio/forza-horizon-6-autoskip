@@ -8,7 +8,7 @@ function Check($name, $ok) { $script:count++; if (-not $ok) { $script:failed++; 
 function Reset($text) { foreach ($v in $videos) { [IO.File]::WriteAllText($v, $text) } }
 function AllOn { -not ($videos | Where-Object { -not (Test-Path -LiteralPath $_) -or (Test-Path -LiteralPath "$_.off") }) }
 function AllOff { -not ($videos | Where-Object { (Test-Path -LiteralPath $_) -or -not (Test-Path -LiteralPath "$_.off") }) }
-function Setup([string]$arguments, [string]$answer) { $answer | powershell -NoProfile -ExecutionPolicy Bypass -Command "& '$setup' -Folder '$app' -NoClipboard $arguments; exit `$LASTEXITCODE" | Out-String }
+function Setup([string]$arguments, [string]$answer) { $answer | powershell -NoProfile -ExecutionPolicy Bypass -Command "& '$setup' -Folder '$app' -NoClipboard -NoSteam $arguments; exit `$LASTEXITCODE" | Out-String }
 function Intro([bool]$skip) { & { . (Join-Path $app 'ForzaAutoStart.ps1') -LoadOnly; Set-IntroVideo $skip $gameDir } }
 
 Check 'setup with skip adds the switch' ((Setup '-SkipIntro yes') -match 'ForzaAutoStart\.ps1" -SkipIntro %command%')

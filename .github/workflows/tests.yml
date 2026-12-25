@@ -16,3 +16,6 @@ jobs:
       - name: Check setup, intro video and uninstall
         shell: powershell
         run: ./tests/Test-IntroVideo.ps1
+      - name: Check Steam Launch Options
+        shell: powershell
+        run: ./tests/Test-SteamOptions.ps1
